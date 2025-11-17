@@ -1,0 +1,79 @@
+═══════════════════════════════════════════════════════════
+  PRODUCTION .env FILE - UPLOAD TO SERVER
+═══════════════════════════════════════════════════════════
+
+INSTRUCTIONS:
+1. Copy the content below
+2. Create a file named ".env" (with the dot!)
+3. Upload to your server's ROOT directory (same level as 'app' folder)
+4. Set file permissions to 644
+5. Update the MAIL_* settings with your real SMTP credentials
+
+═══════════════════════════════════════════════════════════
+FILE CONTENT (Copy everything below this line):
+═══════════════════════════════════════════════════════════
+
+# TSU Staff Portal - Production Environment
+APP_NAME="TSU Staff Portal"
+APP_ENV=production
+APP_URL=https://staff.tsuniversity.edu.ng
+APP_DEBUG=false
+
+# Database Configuration
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=tsuniity_tsu_staff_portal
+DB_USERNAME=tsuniity
+DB_PASSWORD=?8I;#ETBGvrU
+
+# Mail Configuration - UPDATE THESE WITH YOUR SMTP SETTINGS!
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=your-email@tsuniversity.edu.ng
+MAIL_PASSWORD=your-app-password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=noreply@tsuniversity.edu.ng
+MAIL_FROM_NAME="TSU Staff Portal"
+
+# Session Configuration
+SESSION_LIFETIME=120
+SESSION_ENCRYPT=true
+SESSION_SECURE_COOKIE=true
+
+# Upload Configuration
+UPLOAD_MAX_SIZE=2097152
+ALLOWED_EXTENSIONS=jpg,jpeg,png,pdf,doc,docx
+
+═══════════════════════════════════════════════════════════
+IMPORTANT NOTES:
+═══════════════════════════════════════════════════════════
+
+1. FILE LOCATION:
+   Upload to: /home/tsuniity/staff/.env
+   (Root of your project, NOT in public folder)
+
+2. FILE NAME:
+   Must be exactly: .env (with the dot, no extension)
+
+3. FILE PERMISSIONS:
+   Set to: 644 (rw-r--r--)
+
+4. EMAIL SETTINGS:
+   You MUST update MAIL_USERNAME and MAIL_PASSWORD
+   Otherwise, email verification won't work!
+
+5. SECURITY:
+   - Never share this file
+   - Never commit to Git
+   - Keep passwords secure
+
+═══════════════════════════════════════════════════════════
+AFTER UPLOADING:
+═══════════════════════════════════════════════════════════
+
+✓ Test registration (should send verification email)
+✓ Test login
+✓ Check if emails are being sent
+✓ If emails fail, check SMTP settings
+
+═══════════════════════════════════════════════════════════

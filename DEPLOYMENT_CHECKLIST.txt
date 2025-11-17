@@ -1,0 +1,138 @@
+TSU STAFF PORTAL - DEPLOYMENT CHECKLIST
+========================================
+
+Server: staff.tsuniversity.edu.ng
+Database: tsuniity_tsu_staff_portal
+User: tsuniity
+
+STEP-BY-STEP DEPLOYMENT
+-----------------------
+
+□ 1. UPLOAD FILES
+   - Upload entire project to server
+   - Ensure all files maintain directory structure
+   - Don't forget hidden files (.htaccess)
+
+□ 2. SET DOCUMENT ROOT
+   Option A (Recommended): Point domain to /public folder
+   Option B: Keep at root and use root .htaccess
+
+□ 3. REPLACE PRODUCTION FILES
+   Copy these files from PRODUCTION_FILES folder:
+   
+   □ app/Helpers/UrlHelper.php
+     Replace with: PRODUCTION_FILES/UrlHelper.php
+   
+   □ config/app.php
+     Replace with: PRODUCTION_FILES/app_config.php
+   
+   □ public/.htaccess
+     Replace with: PRODUCTION_FILES/.htaccess_public
+   
+   □ .htaccess (root) - Only if document root is NOT public folder
+     Use: PRODUCTION_FILES/.htaccess_root
+
+□ 4. SET FILE PERMISSIONS
+   chmod 755 storage/
+   chmod 755 public/uploads/
+   chmod 644 public/.htaccess
+
+□ 5. SETUP DATABASE
+   □ Import database/migrations/001_create_tables.sql
+   □ Import database/seeds/faculties_departments.sql
+   □ Create admin user (see DEPLOYMENT_GUIDE.md)
+
+□ 6. TEST DEPLOYMENT
+   □ Upload PRODUCTION_FILES/test_deployment.php to public folder
+   □ Visit: https://staff.tsuniversity.edu.ng/test_deployment.php
+   □ Fix any issues shown
+   □ DELETE test_deployment.php when done
+
+□ 7. VERIFY FUNCTIONALITY
+   □ Homepage loads
+   □ Registration works
+   □ Login works
+   □ Email verification works
+   □ Admin login works (admin@tsuniversity.edu.ng / Admin123!)
+   □ Profile setup works
+   □ Directory search works
+
+□ 8. SECURITY
+   □ Disable debug mode (check config/app.php)
+   □ Delete all test files (test_*.php, debug*.php)
+   □ Delete PRODUCTION_FILES folder
+   □ Delete DEPLOYMENT_GUIDE.md
+   □ Delete this checklist
+   □ Verify HTTPS is working
+   □ Check file permissions
+
+□ 9. CONFIGURE EMAIL (Optional but recommended)
+   □ Update app/Helpers/EmailHelper.php with SMTP settings
+   □ Test email sending
+
+□ 10. BACKUP
+   □ Backup database
+   □ Backup uploaded files
+   □ Keep local copy of all files
+
+TROUBLESHOOTING BLANK PAGE
+---------------------------
+
+If you see a blank page:
+
+1. Check error logs:
+   - Server error log (ask hosting provider)
+   - PHP error log
+   - Check storage/logs/ folder
+
+2. Enable error display temporarily:
+   Add to top of public/index.php:
+   error_reporting(E_ALL);
+   ini_set('display_errors', 1);
+
+3. Common issues:
+   □ Wrong document root
+   □ Missing .htaccess file
+   □ PHP version too old
+   □ Missing PHP extensions
+   □ Database connection failed
+   □ File permissions wrong
+
+4. Test database separately:
+   Create test_db.php in public folder:
+   <?php
+   try {
+       $pdo = new PDO(
+           'mysql:host=localhost;dbname=tsuniity_tsu_staff_portal',
+           'tsuniity',
+           '?8I;#ETBGvrU'
+       );
+       echo "Database OK!";
+   } catch (PDOException $e) {
+       echo "Error: " . $e->getMessage();
+   }
+
+IMPORTANT NOTES
+---------------
+
+1. Keep local files unchanged - only modify files on server
+2. Use Git or version control to manage different environments
+3. Never commit database passwords to version control
+4. Always backup before making changes
+5. Test thoroughly before going live
+
+SUPPORT
+-------
+
+If issues persist:
+1. Check server error logs
+2. Run test_deployment.php
+3. Verify all files uploaded correctly
+4. Check PHP version and extensions
+5. Verify database credentials
+
+Contact your hosting provider if:
+- PHP version is too old
+- Required extensions are missing
+- mod_rewrite is not enabled
+- File permissions cannot be changed

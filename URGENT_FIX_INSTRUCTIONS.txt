@@ -1,0 +1,119 @@
+═══════════════════════════════════════════════════════════
+  URGENT: Fix tsu_spp in URLs - Step by Step
+═══════════════════════════════════════════════════════════
+
+The URLs still have tsu_spp because you haven't uploaded the 
+updated file to your server yet!
+
+═══════════════════════════════════════════════════════════
+STEP 1: Upload the Updated File
+═══════════════════════════════════════════════════════════
+
+Using FTP or cPanel File Manager:
+
+1. Go to your server
+2. Navigate to: app/Helpers/
+3. Upload this file: UrlHelper.php
+4. REPLACE the existing file (overwrite it)
+5. Make sure the upload completes successfully
+
+═══════════════════════════════════════════════════════════
+STEP 2: Verify the Upload
+═══════════════════════════════════════════════════════════
+
+Upload PRODUCTION_FILES/test_url_fix.php to your public folder
+
+Then visit:
+https://staff.tsuniversity.edu.ng/test_url_fix.php
+
+This will tell you:
+✓ If the file was uploaded correctly
+✓ If the fix is working
+✓ What URLs are being generated
+
+═══════════════════════════════════════════════════════════
+STEP 3: Clear Cache
+═══════════════════════════════════════════════════════════
+
+After uploading:
+1. Clear your browser cache (Ctrl+Shift+Delete)
+2. Or use Incognito/Private browsing mode
+3. Visit your site again
+
+═══════════════════════════════════════════════════════════
+STEP 4: Test
+═══════════════════════════════════════════════════════════
+
+Visit: https://staff.tsuniversity.edu.ng
+
+Click on any link (Login, Register, etc.)
+
+URLs should now be:
+✅ https://staff.tsuniversity.edu.ng/login
+✅ https://staff.tsuniversity.edu.ng/register
+
+NOT:
+❌ https://staff.tsuniversity.edu.ng/tsu_spp/public/login
+
+═══════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════
+
+If URLs still have tsu_spp after uploading:
+
+1. CHECK FILE WAS UPLOADED
+   - Verify app/Helpers/UrlHelper.php exists on server
+   - Check file size matches local file
+   - Check modification date is recent
+
+2. CLEAR ALL CACHES
+   - Browser cache
+   - Server cache (if any)
+   - Try different browser
+
+3. CHECK FILE PERMISSIONS
+   - File should be readable (644)
+   - Make sure it's not corrupted
+
+4. RUN THE TEST
+   - Upload test_url_fix.php
+   - Visit it to see diagnostic info
+   - It will tell you exactly what's wrong
+
+═══════════════════════════════════════════════════════════
+COMMON MISTAKES
+═══════════════════════════════════════════════════════════
+
+❌ Uploaded to wrong location
+   ✅ Must be: app/Helpers/UrlHelper.php
+
+❌ Didn't overwrite existing file
+   ✅ Replace/overwrite the old file
+
+❌ Upload failed/incomplete
+   ✅ Check file size matches
+
+❌ Browser cache
+   ✅ Clear cache or use incognito mode
+
+═══════════════════════════════════════════════════════════
+WHAT THE FIX DOES
+═══════════════════════════════════════════════════════════
+
+The updated UrlHelper.php contains these lines:
+
+// Remove tsu_spp and public from path
+$basePath = str_replace('/tsu_spp', '', $basePath);
+$basePath = str_replace('/public', '', $basePath);
+
+This automatically strips /tsu_spp from all URLs on production.
+
+═══════════════════════════════════════════════════════════
+NEED HELP?
+═══════════════════════════════════════════════════════════
+
+1. Upload test_url_fix.php and run it
+2. It will show you exactly what's wrong
+3. Follow the instructions it provides
+
+═══════════════════════════════════════════════════════════

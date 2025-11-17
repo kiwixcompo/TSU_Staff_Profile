@@ -1,0 +1,58 @@
+═══════════════════════════════════════════════════════════
+  QUICK FIX: URL Path Issue on Production
+═══════════════════════════════════════════════════════════
+
+PROBLEM:
+URLs showing: https://staff.tsuniversity.edu.ng/tsu_spp/public/login
+Should be:   https://staff.tsuniversity.edu.ng/login
+
+═══════════════════════════════════════════════════════════
+SOLUTION: Upload Updated File
+═══════════════════════════════════════════════════════════
+
+1. Upload this file to your server:
+   app/Helpers/UrlHelper.php
+
+2. Replace the existing file
+
+3. Test by clicking any link on your site
+
+4. URLs should now work correctly!
+
+═══════════════════════════════════════════════════════════
+WHAT WAS FIXED:
+═══════════════════════════════════════════════════════════
+
+The UrlHelper.php now automatically detects the correct base path
+on your production server, regardless of document root configuration.
+
+It will work whether your document root points to:
+- The public folder (clean URLs)
+- The project root (URLs with /public/)
+
+═══════════════════════════════════════════════════════════
+TESTING:
+═══════════════════════════════════════════════════════════
+
+After uploading:
+✓ Visit homepage
+✓ Click "Login" - should work
+✓ Click "Register" - should work
+✓ All navigation should work correctly
+
+═══════════════════════════════════════════════════════════
+OPTIONAL: Better Long-term Solution
+═══════════════════════════════════════════════════════════
+
+For cleaner URLs (without /public/ in path):
+
+In cPanel → Domain Settings:
+Change document root to point to the /public folder
+
+Example:
+From: /home/tsuniity/staff
+To:   /home/tsuniity/staff/public
+
+Then URLs will be: https://staff.tsuniversity.edu.ng/login
+
+═══════════════════════════════════════════════════════════

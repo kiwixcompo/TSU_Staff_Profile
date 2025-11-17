@@ -1,0 +1,73 @@
+═══════════════════════════════════════════════════════════
+  FINAL FIX: Remove tsu_spp from ALL URLs
+═══════════════════════════════════════════════════════════
+
+PROBLEM:
+URLs showing: https://staff.tsuniversity.edu.ng/tsu_spp/public/login
+
+SOLUTION:
+Upload the updated app/Helpers/UrlHelper.php file
+
+═══════════════════════════════════════════════════════════
+STEP 1: Upload File
+═══════════════════════════════════════════════════════════
+
+Upload this file to your server:
+  app/Helpers/UrlHelper.php
+
+Replace the existing file.
+
+═══════════════════════════════════════════════════════════
+STEP 2: Test (Optional)
+═══════════════════════════════════════════════════════════
+
+Upload PRODUCTION_FILES/fix_urls_diagnostic.php to public folder
+Visit: https://staff.tsuniversity.edu.ng/fix_urls_diagnostic.php
+
+This will show you if the fix is working.
+
+═══════════════════════════════════════════════════════════
+STEP 3: Verify
+═══════════════════════════════════════════════════════════
+
+Visit your site and click any link:
+✓ Homepage
+✓ Login
+✓ Register
+✓ Directory
+
+URLs should now be:
+✅ https://staff.tsuniversity.edu.ng/login
+✅ https://staff.tsuniversity.edu.ng/register
+✅ https://staff.tsuniversity.edu.ng/directory
+
+NOT:
+❌ https://staff.tsuniversity.edu.ng/tsu_spp/public/login
+
+═══════════════════════════════════════════════════════════
+WHAT WAS FIXED:
+═══════════════════════════════════════════════════════════
+
+The UrlHelper now automatically removes:
+- /tsu_spp from all production URLs
+- /public from all production URLs
+
+This works regardless of where your files are located on the server.
+
+═══════════════════════════════════════════════════════════
+LOCAL DEVELOPMENT:
+═══════════════════════════════════════════════════════════
+
+Your local URLs remain unchanged:
+http://localhost/tsu_spp/public/login
+
+The fix only applies to production (staff.tsuniversity.edu.ng)
+
+═══════════════════════════════════════════════════════════
+DONE!
+═══════════════════════════════════════════════════════════
+
+Just upload app/Helpers/UrlHelper.php and you're done!
+All URLs will be clean automatically.
+
+═══════════════════════════════════════════════════════════

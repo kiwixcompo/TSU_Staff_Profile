@@ -1,0 +1,7 @@
+RewriteEngine On
+
+# Redirect everything to public folder (internal rewrite, not visible redirect)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L,QSA]

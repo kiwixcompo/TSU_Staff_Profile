@@ -1,0 +1,74 @@
+═══════════════════════════════════════════════════════════
+  FINAL FIX: Keep /public/ but Remove /tsu_spp/
+═══════════════════════════════════════════════════════════
+
+UPDATED: The UrlHelper now removes ONLY /tsu_spp/ and keeps /public/
+
+═══════════════════════════════════════════════════════════
+UPLOAD THIS FILE
+═══════════════════════════════════════════════════════════
+
+File: app/Helpers/UrlHelper.php
+Location on server: app/Helpers/UrlHelper.php
+Action: REPLACE existing file
+
+═══════════════════════════════════════════════════════════
+WHAT THIS DOES
+═══════════════════════════════════════════════════════════
+
+Before:
+❌ https://staff.tsuniversity.edu.ng/tsu_spp/public/login
+
+After:
+✅ https://staff.tsuniversity.edu.ng/public/login
+
+The fix:
+- Removes /tsu_spp/ from URLs
+- Keeps /public/ in URLs (because your document root needs it)
+- Works for all pages
+
+═══════════════════════════════════════════════════════════
+AFTER UPLOADING
+═══════════════════════════════════════════════════════════
+
+1. Upload app/Helpers/UrlHelper.php to your server
+2. Clear browser cache (Ctrl+Shift+Delete)
+3. Visit: https://staff.tsuniversity.edu.ng
+4. Test all links
+
+Expected URLs:
+✅ https://staff.tsuniversity.edu.ng/public/login
+✅ https://staff.tsuniversity.edu.ng/public/register
+✅ https://staff.tsuniversity.edu.ng/public/directory
+
+═══════════════════════════════════════════════════════════
+WHY /public/ IS NEEDED
+═══════════════════════════════════════════════════════════
+
+Your server's document root is pointing to the project root,
+not the public folder. So URLs need /public/ to work.
+
+To remove /public/ from URLs (optional):
+1. In cPanel → Domain Settings
+2. Change document root from:
+   /home/tsuniity/staff/
+   
+   To:
+   /home/tsuniity/staff/public/
+
+Then URLs will be:
+https://staff.tsuniversity.edu.ng/login (without /public/)
+
+But for now, /public/ in the URL is correct and will work!
+
+═══════════════════════════════════════════════════════════
+SUMMARY
+═══════════════════════════════════════════════════════════
+
+✅ /tsu_spp/ removed from all URLs
+✅ /public/ kept in URLs (needed for your server setup)
+✅ All links will work correctly
+
+Just upload app/Helpers/UrlHelper.php and you're done!
+
+═══════════════════════════════════════════════════════════

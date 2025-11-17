@@ -1,0 +1,146 @@
+═══════════════════════════════════════════════════════════
+  TSU STAFF PORTAL - ONLINE DEPLOYMENT (staff.tsuniversity.edu.ng)
+═══════════════════════════════════════════════════════════
+
+✅ FILES ALREADY UPDATED!
+The following files have been modified to work on both local and online:
+  - app/Helpers/UrlHelper.php
+  - config/app.php
+
+═══════════════════════════════════════════════════════════
+STEP 1: UPLOAD FILES TO SERVER
+═══════════════════════════════════════════════════════════
+
+Upload ALL files to your server via FTP/cPanel File Manager.
+Make sure to upload:
+  ✓ All folders (app, config, database, public, routes, storage)
+  ✓ Hidden files (.htaccess files)
+  ✓ All PHP files
+
+═══════════════════════════════════════════════════════════
+STEP 2: SET DOCUMENT ROOT
+═══════════════════════════════════════════════════════════
+
+In your cPanel or hosting control panel:
+  1. Go to domain settings for staff.tsuniversity.edu.ng
+  2. Set Document Root to: /public
+  
+  Example paths:
+    If files are in: /home/tsuniity/staff/
+    Document Root:   /home/tsuniity/staff/public
+
+═══════════════════════════════════════════════════════════
+STEP 3: SET FILE PERMISSIONS
+═══════════════════════════════════════════════════════════
+
+Using File Manager or FTP, set these permissions:
+
+  storage/              → 755 (rwxr-xr-x)
+  public/uploads/       → 755 (rwxr-xr-x)
+  public/.htaccess      → 644 (rw-r--r--)
+
+═══════════════════════════════════════════════════════════
+STEP 4: IMPORT DATABASE
+═══════════════════════════════════════════════════════════
+
+In phpMyAdmin or MySQL:
+
+1. Select database: tsuniity_tsu_staff_portal
+
+2. Import these files IN ORDER:
+   ✓ database/migrations/001_create_tables.sql
+   ✓ database/seeds/faculties_departments.sql
+
+3. Create admin user (run this SQL):
+
+   INSERT INTO users (email, email_prefix, password_hash, email_verified, account_status) 
+   VALUES ('admin@tsuniversity.edu.ng', 'admin', 
+           '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 
+           TRUE, 'active');
+
+═══════════════════════════════════════════════════════════
+STEP 5: TEST THE SITE
+═══════════════════════════════════════════════════════════
+
+Visit: https://staff.tsuniversity.edu.ng
+
+You should see the homepage!
+
+═══════════════════════════════════════════════════════════
+TROUBLESHOOTING BLANK PAGE
+═══════════════════════════════════════════════════════════
+
+If you see a blank page:
+
+1. CHECK .htaccess FILE
+   - Make sure public/.htaccess was uploaded
+   - Hidden files sometimes don't upload
+   - Re-upload it manually
+
+2. CHECK DOCUMENT ROOT
+   - Must point to /public folder
+   - Not the project root
+
+3. CHECK PHP VERSION
+   - Must be PHP 7.4 or higher
+   - Check in cPanel → Select PHP Version
+
+4. RUN DIAGNOSTIC
+   - Upload: PRODUCTION_FILES/debug_blank_page.php to public folder
+   - Visit: https://staff.tsuniversity.edu.ng/debug_blank_page.php
+   - It will show you what's wrong
+
+5. CHECK ERROR LOGS
+   - cPanel → Error Logs
+   - Look for PHP errors
+
+═══════════════════════════════════════════════════════════
+VERIFY EVERYTHING WORKS
+═══════════════════════════════════════════════════════════
+
+Test these features:
+  ✓ Homepage loads
+  ✓ Register new account
+  ✓ Login with new account
+  ✓ Email verification
+  ✓ Admin login: admin@tsuniversity.edu.ng / Admin123!
+  ✓ Profile setup
+  ✓ Directory search
+
+═══════════════════════════════════════════════════════════
+ADMIN LOGIN CREDENTIALS
+═══════════════════════════════════════════════════════════
+
+Email:    admin@tsuniversity.edu.ng
+Password: Admin123!
+
+═══════════════════════════════════════════════════════════
+IMPORTANT NOTES
+═══════════════════════════════════════════════════════════
+
+✓ The files now work on BOTH local and online automatically
+✓ No need to change files when switching between environments
+✓ Debug mode is automatically disabled on production
+✓ HTTPS is automatically used on production
+
+═══════════════════════════════════════════════════════════
+AFTER SUCCESSFUL DEPLOYMENT
+═══════════════════════════════════════════════════════════
+
+Delete these files from server for security:
+  - test_*.php files
+  - debug_*.php files
+  - PRODUCTION_FILES folder
+  - All deployment guide files
+
+═══════════════════════════════════════════════════════════
+NEED HELP?
+═══════════════════════════════════════════════════════════
+
+1. Upload debug_blank_page.php and run it
+2. Check cPanel error logs
+3. Verify document root points to /public
+4. Ensure .htaccess file exists in public folder
+5. Check PHP version is 7.4+
+
+═══════════════════════════════════════════════════════════

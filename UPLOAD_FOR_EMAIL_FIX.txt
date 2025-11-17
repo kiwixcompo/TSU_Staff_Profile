@@ -1,0 +1,55 @@
+═══════════════════════════════════════════════════════════
+  EMAIL VERIFICATION FIX - No SMTP Required
+═══════════════════════════════════════════════════════════
+
+UPLOAD THESE FILES TO YOUR SERVER:
+═══════════════════════════════════════════════════════════
+
+1. app/Helpers/EmailHelper.php
+   Location: app/Helpers/EmailHelper.php
+   Action: REPLACE existing file
+
+2. public/verification_codes.php (Optional - for backup)
+   Location: public/verification_codes.php
+   Action: Upload new file
+
+═══════════════════════════════════════════════════════════
+WHAT THIS DOES:
+═══════════════════════════════════════════════════════════
+
+✅ Sends verification emails using PHP mail() function
+✅ No SMTP configuration needed
+✅ Emails sent directly to user addresses
+✅ Codes also saved to file as backup
+
+═══════════════════════════════════════════════════════════
+HOW IT WORKS:
+═══════════════════════════════════════════════════════════
+
+1. User registers account
+2. System generates 6-digit code
+3. Email sent to user's address using PHP mail()
+4. Code also saved to public/verification_codes.txt
+5. User receives email and verifies account
+
+═══════════════════════════════════════════════════════════
+TESTING:
+═══════════════════════════════════════════════════════════
+
+1. Register new account with real email
+2. Check email inbox for verification code
+3. Enter code on verification page
+4. Account verified!
+
+If email doesn't arrive:
+Visit: https://staff.tsuniversity.edu.ng/public/verification_codes.php
+
+═══════════════════════════════════════════════════════════
+REQUIREMENTS:
+═══════════════════════════════════════════════════════════
+
+✓ PHP mail() function (enabled on most shared hosting)
+✓ No SMTP credentials needed
+✓ No additional configuration needed
+
+═══════════════════════════════════════════════════════════

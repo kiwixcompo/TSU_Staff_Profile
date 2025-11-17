@@ -1,0 +1,47 @@
+═══════════════════════════════════════════════════════════
+  HIDE ADMIN FROM DIRECTORY - Upload This File
+═══════════════════════════════════════════════════════════
+
+FILE TO UPLOAD:
+app/Models/Profile.php
+
+LOCATION ON SERVER:
+app/Models/Profile.php
+
+ACTION:
+REPLACE existing file
+
+═══════════════════════════════════════════════════════════
+WHAT THIS DOES:
+═══════════════════════════════════════════════════════════
+
+✅ Hides admin@tsuniversity.edu.ng from directory
+✅ Admin won't appear in search results
+✅ Admin won't appear in public profiles list
+✅ Admin can still login and access admin panel
+
+═══════════════════════════════════════════════════════════
+TESTING AFTER UPLOAD:
+═══════════════════════════════════════════════════════════
+
+1. Go to Directory page
+2. Search for users
+3. Admin should NOT appear
+4. Browse profiles - Admin should NOT be listed
+
+═══════════════════════════════════════════════════════════
+PASSWORD RESET FEATURE:
+═══════════════════════════════════════════════════════════
+
+✅ Already implemented!
+✅ No files need to be uploaded
+✅ Available in Settings page
+
+To use:
+1. Login to dashboard
+2. Click "Settings" in sidebar
+3. Scroll to "Change Password" section
+4. Fill in current and new password
+5. Submit
+
+═══════════════════════════════════════════════════════════
